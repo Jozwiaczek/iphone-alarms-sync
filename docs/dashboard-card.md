@@ -112,7 +112,7 @@ target:
 
 ## Limits
 
-- **Language**: the card and its editor follow the language of your Home Assistant profile. They come in English and Polish; any other language shows English. To add one, see [Adding a language](../CONTRIBUTING.md#adding-a-language).
+- **Language**: the card and its editor follow the language of your Home Assistant profile. If it isn't [translated](../custom_components/iphone_alarms_sync/translations/), they show English. To add one, see [Adding a language](../CONTRIBUTING.md#adding-a-language).
 - **Automations**: the card finds every automation and script that uses the phone, an alarm, or one of their entities, through Home Assistant's own search. An automation lands under the phone's event entity it uses, or under each alarm it uses. Device triggers on the phone name no entity, so they land under *Other*. Only the alarms the card shows get a group: with single alarms picked, or alarms that are off hidden, the others are left out. An alarm synced while the row is open shows the next time you open it.
 - **An alarm is missing**: it needs its **Alarm ID** sensor. If you disabled that entity, the card can't read the alarm.
 
