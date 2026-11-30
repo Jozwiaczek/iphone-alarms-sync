@@ -182,6 +182,10 @@ Home Assistant app 2026.9 replaced the old *Call service* shortcut action with *
 
 You can instead import the new templates from the links above. They are named *iPhone Alarms Sync: …* and already have the action set. Point your automations to the new shortcuts, then delete the old ones.
 
+### Perform action shows "Unknown action"
+
+A Home Assistant app update can break a working **Perform action** step. Delete the step and add **Perform action** again. Pick the server and the action, then set the data as before. Run the shortcut once by hand and allow access when asked. Still failing? Restart the iPhone, or import the shortcut again from the links above.
+
 ### Shortcut stops silently with Home Wi-Fi left empty
 
 Shortcuts imported before the fix for [#20](https://github.com/Jozwiaczek/iphone-alarms-sync/issues/20) stop right after the Wi-Fi check when **Home Wi-Fi** is empty: no error, no share prompt, nothing in Home Assistant. Import the shortcuts again from the links above. Or, if you don't use Home Wi-Fi, open the shortcut and delete the steps from the first **If** to its **End If**.
