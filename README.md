@@ -62,7 +62,7 @@ Setup and options: [Dashboard card](docs/dashboard-card.md).
 ### Good to know
 
 - Sync is one-way: Home Assistant can't change alarms on the phone.
-- iOS lets no app read alarms in the background. Home Assistant learns about changes only when a shortcut runs, so an alarm changed with Siri or on an Apple Watch updates after you next close the Clock app.
+- iOS lets no app read alarms in the background. Home Assistant learns about changes only when a shortcut runs, so an alarm changed with Siri or on an Apple Watch updates after you next close the Clock app. Use Siri? [Add another trigger](docs/shortcuts.md#more-ways-to-sync).
 - iOS turns a one-time alarm off after it rings; Home Assistant shows it until the next sync.
 - Next Alarm and Next Occurrence are calculated in Home Assistant's time zone.
 
