@@ -10,7 +10,6 @@
   <a href="https://github.com/Jozwiaczek/iphone-alarms-sync/releases/latest"><img src="https://img.shields.io/github/v/release/Jozwiaczek/iphone-alarms-sync?label=stable" alt="Stable version"></a>
   <a href="https://github.com/Jozwiaczek/iphone-alarms-sync/releases"><img src="https://img.shields.io/github/downloads/Jozwiaczek/iphone-alarms-sync/total?label=downloads" alt="Downloads"></a>
   <a href="docs/reference.md#beta-versions"><img src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fgithub.com%2FJozwiaczek%2Fiphone-alarms-sync%2Freleases.atom&query=concat%28%28%2F%2F%2A%5Blocal-name%28%29%3D%27entry%27%5D%2F%2A%5Blocal-name%28%29%3D%27title%27%5D%5Bcontains%28.%2C%27beta%27%29%5D%29%5B1%5D%2C%20substring%28%27none%27%2C%201%2C%204%20%2A%20not%28%28%2F%2F%2A%5Blocal-name%28%29%3D%27entry%27%5D%2F%2A%5Blocal-name%28%29%3D%27title%27%5D%5Bcontains%28.%2C%27beta%27%29%5D%29%5B1%5D%29%29%29&label=beta&color=orange" alt="Beta version"></a>
-  <a href="https://analytics.home-assistant.io/custom_integrations.json"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&query=%24.iphone_alarms_sync.total&label=active%20installs" alt="Active installs"></a>
 </p>
 
 <p align="center">New versions come out as a <a href="docs/reference.md#beta-versions">beta</a> first.</p>
