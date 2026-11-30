@@ -15,7 +15,7 @@ Thanks for helping! Bug reports, ideas and pull requests are welcome.
 
 ## Want to send a pull request?
 
-Looking for a first task? Pick one of the [good first issues](https://github.com/Jozwiaczek/iphone-alarms-sync/labels/good%20first%20issue). Never opened a pull request? The [first-contributions](https://github.com/firstcontributions/first-contributions) tutorial shows the steps.
+First pull request? See [first-contributions](https://github.com/firstcontributions/first-contributions).
 
 You need [uv](https://docs.astral.sh/uv/).
 

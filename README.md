@@ -146,8 +146,6 @@ Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING
 
 Speak a language other than English or Polish? A translation is a good first pull request: [Adding a language](CONTRIBUTING.md#adding-a-language).
 
-Looking for a first task? See the [good first issues](https://github.com/Jozwiaczek/iphone-alarms-sync/labels/good%20first%20issue).
-
 ## ☕ Support
 
 If you find this integration useful, consider supporting its development:
