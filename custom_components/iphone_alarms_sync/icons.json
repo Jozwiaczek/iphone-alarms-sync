@@ -56,6 +56,31 @@
       "estimate_goes_off": {
         "default": "mdi:alarm-check"
       }
+    },
+    "event": {
+      "alarm": {
+        "default": "mdi:alarm"
+      },
+      "any_alarm": {
+        "default": "mdi:alarm-multiple"
+      },
+      "wakeup_alarm": {
+        "default": "mdi:weather-sunset-up"
+      },
+      "sleep": {
+        "default": "mdi:bed"
+      }
+    }
+  },
+  "triggers": {
+    "goes_off": {
+      "trigger": "mdi:bell-ring"
+    },
+    "snoozed": {
+      "trigger": "mdi:alarm-snooze"
+    },
+    "stopped": {
+      "trigger": "mdi:alarm-off"
     }
   }
 }
