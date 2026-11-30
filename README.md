@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/Jozwiaczek/iphone-alarms-sync/releases/latest"><img src="https://img.shields.io/github/v/release/Jozwiaczek/iphone-alarms-sync?label=stable" alt="Stable version"></a>
+  <a href="https://github.com/Jozwiaczek/iphone-alarms-sync/releases"><img src="https://img.shields.io/github/downloads/Jozwiaczek/iphone-alarms-sync/total?label=downloads" alt="Downloads"></a>
 </p>
 
 <p align="center">

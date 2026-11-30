@@ -97,7 +97,7 @@ The maintainer fixes the title on merge if needed.
 
 ## Releases
 
-Every push to `main` with a change users get publishes a beta (`vX.Y.Z-beta.N`). A maintainer publishes the stable release by running the **Release** workflow manually; it collects all changes since the last stable release into the release notes and `CHANGELOG.md`. Betas get the same notes. Nothing is published unless the checks pass.
+Every push to `main` with a change users get publishes a beta (`vX.Y.Z-beta.N`). A maintainer publishes the stable release by running the **Release** workflow manually; it collects all changes since the last stable release into the release notes and `CHANGELOG.md`. Betas get the same notes. Every release carries `iphone-alarms-sync.zip`: HACS installs it and shows its download count. Nothing is published unless the checks pass.
 
 ## Shortcut templates
 
