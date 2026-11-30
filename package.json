@@ -2,7 +2,8 @@
   "name": "iphone-alarms-sync",
   "version": "0.1.0",
   "scripts": {
-    "prepare": "husky"
+    "prepare": "husky",
+    "zip": "cd custom_components/iphone_alarms_sync && rm -f ../../iphone-alarms-sync.zip && zip -qr ../../iphone-alarms-sync.zip . -x '*__pycache__*'"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",

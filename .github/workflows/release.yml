@@ -60,13 +60,14 @@ jobs:
           LAST=$(git tag -l "v$NEXT-beta.*" | sed 's/.*-beta\.//' | sort -n | tail -1)
           VERSION="$NEXT-beta.$(( ${LAST:-0} + 1 ))"
           jq --arg v "$VERSION" '.version = $v' "$MANIFEST" > tmp.json && mv tmp.json "$MANIFEST"
+          npm run zip # hacs.json asks HACS to install betas from this zip too
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # The tagged commit stays off main, so betas add no bot commits there.
           git commit -m ":bookmark: v$VERSION" -- "$MANIFEST"
           git tag "v$VERSION"
           git push origin "v$VERSION"
-          gh release create "v$VERSION" --prerelease --notes-file notes.md --title "v$VERSION"
+          gh release create "v$VERSION" --prerelease --notes-file notes.md --title "v$VERSION" iphone-alarms-sync.zip
 
       - name: Stable release
         if: github.event_name == 'workflow_dispatch'
