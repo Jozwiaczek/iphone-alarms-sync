@@ -1,5 +1,22 @@
 # Changelog
 
+## [v1.7.1](https://github.com/Jozwiaczek/iphone-alarms-sync/compare/v1.7.0...v1.7.1) (2026-11-30)
+
+### 🐛 Fixes and improvements
+
+- 🔧 Install from a release zip so the Marketplace counts downloads ([#60](https://github.com/Jozwiaczek/iphone-alarms-sync/pull/60))
+- 💬 Point Siri users to more sync triggers in setup ([#66](https://github.com/Jozwiaczek/iphone-alarms-sync/pull/66))
+
+<details>
+<summary>🧰 Under the hood (4)</summary>
+
+- 📝 Show more ways to sync alarms set with Siri or Watch ([#62](https://github.com/Jozwiaczek/iphone-alarms-sync/pull/62))
+- 📝 Show the current beta in the README ([#61](https://github.com/Jozwiaczek/iphone-alarms-sync/pull/61))
+- 📝 Explain that Sync can't see the Sleep | Wake Up alarm ([#63](https://github.com/Jozwiaczek/iphone-alarms-sync/pull/63))
+- 📝 Link to the translations instead of listing languages ([#67](https://github.com/Jozwiaczek/iphone-alarms-sync/pull/67))
+
+</details>
+
 ## [v1.7.0](https://github.com/Jozwiaczek/iphone-alarms-sync/compare/v1.6.0...v1.7.0) (2026-11-26)
 
 ### ✨ New features
