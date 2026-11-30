@@ -35,7 +35,7 @@ Works on iPhone, iPad and Mac.
 - **Alarm goes off trigger.** Fires at the alarm's time ([estimated](docs/shortcuts.md#estimated-goes-off)). Pick one alarm or many.
 - **Every phone at home.** Add each one. Each gets its own alarms.
 - **Any iPhone language.** Repeat days are read in every one.
-- **Home Assistant in your language.** [See which](custom_components/iphone_alarms_sync/translations/). Missing yours? [Add it](CONTRIBUTING.md#adding-a-language).
+- **Home Assistant in your language.** Setup, entities and the card are [translated](custom_components/iphone_alarms_sync/translations/). Missing yours? [Add it](CONTRIBUTING.md#adding-a-language).
 
 **Private.** The shortcut templates hold no personal data. [Read their source](shortcuts/).
 
