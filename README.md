@@ -43,6 +43,7 @@ Works on iPhone, iPad and Mac.
 
 - **Goes off. Snoozed. Stopped.** The exact moment. Per alarm or for any alarm.
 - **Apple's Sleep schedule.** Wind Down begins. Bedtime begins. Waking up. The Sleep | Wake Up alarm goes off, is snoozed or stopped.
+- **Sleep Focus on or off?** Use the Focus sensor of the [Home Assistant app](https://companion.home-assistant.io/docs/core/sensors/).
 - **Event history.** When each alarm last went off, was snoozed or stopped.
 - **Missed-event alert.** A sensor turns on when an alarm rang but its *Goes off* event never came.
 
