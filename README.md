@@ -38,7 +38,7 @@ Works on iPhone, iPad and Mac.
 **With the event shortcuts** (optional)
 
 - **Goes off. Snoozed. Stopped.** The exact moment. Per alarm or for any alarm.
-- **Apple's Sleep schedule.** Wind Down begins. Bedtime begins. Waking up. The Wake-Up alarm.
+- **Apple's Sleep schedule.** Wind Down begins. Bedtime begins. Waking up. The Sleep | Wake Up alarm goes off, is snoozed or stopped.
 - **Event history.** When each alarm last went off, was snoozed or stopped.
 - **Missed-event alert.** A sensor turns on when an alarm rang but its *Goes off* event never came.
 
@@ -62,6 +62,7 @@ Setup and options: [Dashboard card](docs/dashboard-card.md).
 ### Good to know
 
 - Sync is one-way: Home Assistant can't change alarms on the phone.
+- Sync can't see the Sleep | Wake Up alarm: iOS hides it from Shortcuts. It is not in Next Alarm or on the card. Use the [Device Event shortcut](docs/shortcuts.md#shortcut-2-device-event) for its events.
 - iOS lets no app read alarms in the background. Home Assistant learns about changes only when a shortcut runs, so an alarm changed with Siri or on an Apple Watch updates after you next close the Clock app.
 - iOS turns a one-time alarm off after it rings; Home Assistant shows it until the next sync.
 - Next Alarm and Next Occurrence are calculated in Home Assistant's time zone.
