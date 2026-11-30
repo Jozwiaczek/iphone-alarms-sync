@@ -63,6 +63,8 @@ Each alarm has an **Estimated goes off** switch. It is on by default, unless the
 
 **Optional** - Reports events from device-level alarms (Wake-Up, any alarm, or sleep events).
 
+Use it if you rely on the Sleep | Wake Up alarm. Sync can't see that alarm.
+
 ### Import
 
 Scan QR code or open link **on your iPhone, iPad or Mac that is synced/integrated with Home Assistant**:
@@ -240,6 +242,10 @@ Every call from a shortcut then logs `<action> called for phone_id=...`. No log 
 - Verify Phone ID matches in shortcut and Home Assistant. Renaming the phone in **Edit Device** can change it: enter the new Phone ID in all three shortcuts
 - Test manually: Shortcuts app → Run "iPhone Alarms Sync: Sync"
 - Check the **Last sync** sensor: it updates on every successful sync
+
+### Wake-Up alarm missing
+
+Expected. Shortcuts' **Find Alarms** returns only Clock alarms, not the Sleep | Wake Up alarm. So it never shows up as a device, in Next Alarm or on the card. Set up the [Device Event shortcut](#shortcut-2-device-event) with events 4-9 for its moments.
 
 ### Events not appearing
 
