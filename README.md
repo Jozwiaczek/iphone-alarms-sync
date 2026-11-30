@@ -9,7 +9,11 @@
 <p align="center">
   <a href="https://github.com/Jozwiaczek/iphone-alarms-sync/releases/latest"><img src="https://img.shields.io/github/v/release/Jozwiaczek/iphone-alarms-sync?label=stable" alt="Stable version"></a>
   <a href="https://github.com/Jozwiaczek/iphone-alarms-sync/releases"><img src="https://img.shields.io/github/downloads/Jozwiaczek/iphone-alarms-sync/total?label=downloads" alt="Downloads"></a>
+  <a href="docs/reference.md#beta-versions"><img src="https://img.shields.io/github/v/release/Jozwiaczek/iphone-alarms-sync?include_prereleases&filter=*beta*&label=beta" alt="Beta version"></a>
+  <a href="https://analytics.home-assistant.io/custom_integrations.json"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&query=%24.iphone_alarms_sync.total&label=active%20installs" alt="Active installs"></a>
 </p>
+
+<p align="center">New versions come out as a <a href="docs/reference.md#beta-versions">beta</a> first.</p>
 
 <p align="center">
   <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Jozwiaczek&repository=iphone-alarms-sync&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open in the Marketplace"></a>
