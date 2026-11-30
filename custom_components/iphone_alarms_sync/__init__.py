@@ -31,6 +31,7 @@ from .const import (
     CONF_ALARMS,
     CONF_EVENT,
     CONF_PHONE_ID,
+    DOCS_MORE_SYNC_URL,
     DOCS_TROUBLESHOOTING_URL,
     DOMAIN,
     EVENT_ALARM_EVENT,
@@ -302,6 +303,7 @@ def _async_check_stale(hass: HomeAssistant, entry: IPhoneAlarmsSyncConfigEntry) 
         translation_placeholders={
             "phone_name": entry.title,
             "days": str((dt_util.utcnow() - last).days),
+            "more_sync_url": DOCS_MORE_SYNC_URL,
         },
         learn_more_url=DOCS_TROUBLESHOOTING_URL,
     )

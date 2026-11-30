@@ -40,6 +40,7 @@ SHORTCUT_DEVICE_EVENT_URL = (
     "https://www.icloud.com/shortcuts/1024bb19477e425e9f0ae8a8a04dfa7c"
 )
 
+DOCS_MORE_SYNC_URL = "https://github.com/Jozwiaczek/iphone-alarms-sync/blob/main/docs/shortcuts.md#more-ways-to-sync"
 DOCS_ESTIMATED_URL = "https://github.com/Jozwiaczek/iphone-alarms-sync/blob/main/docs/shortcuts.md#estimated-goes-off"
 DOCS_TROUBLESHOOTING_URL = "https://github.com/Jozwiaczek/iphone-alarms-sync/blob/main/docs/shortcuts.md#troubleshooting"
 
