@@ -9,7 +9,7 @@ module.exports = {
         // Runs in --dry-run too: the beta job reads the next version from this file.
         verifyReleaseCmd: 'echo ${nextRelease.version} > .next-version',
         prepareCmd:
-          'jq --arg v "${nextRelease.version}" \'.version = $v\' custom_components/iphone_alarms_sync/manifest.json > tmp.json && mv tmp.json custom_components/iphone_alarms_sync/manifest.json',
+          'jq --arg v "${nextRelease.version}" \'.version = $v\' custom_components/iphone_alarms_sync/manifest.json > tmp.json && mv tmp.json custom_components/iphone_alarms_sync/manifest.json && npm run zip',
       },
     ],
     [
@@ -22,6 +22,7 @@ module.exports = {
         message: ':bookmark: v${nextRelease.version} [skip ci]',
       },
     ],
-    '@semantic-release/github',
+    // HACS installs this zip and shows its download count in the Marketplace.
+    ['@semantic-release/github', { assets: [{ path: 'iphone-alarms-sync.zip' }] }],
   ],
 };

@@ -33,6 +33,16 @@ When importing, you'll be asked:
 
 Alarms sync automatically when you close the Clock app.
 
+### More ways to sync
+
+Siri and Apple Watch don't open the Clock app. If you set alarms there, add a second automation with the same **Run Shortcut** action. Good triggers:
+
+- **Charger** → **Is Connected**: you plug in before bed.
+- **Sleep** → **Wind Down Starts** or **Bedtime Starts**.
+- **Time of Day**: a fixed time each evening.
+
+Or add **Run Shortcut** → **"iPhone Alarms Sync: Sync"** at the end of your own shortcut, e.g. one that creates an alarm.
+
 Siri, Control Center and the Watch change alarms without opening Clock. To catch those too, add a second automation: **Time of Day** → daily → **Run Shortcut** → **"iPhone Alarms Sync: Sync"** → **Run Immediately**. It also stops the *no data* repair on a phone whose alarms never change.
 
 ### Estimated goes off

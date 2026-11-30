@@ -8,7 +8,11 @@
 
 <p align="center">
   <a href="https://github.com/Jozwiaczek/iphone-alarms-sync/releases/latest"><img src="https://img.shields.io/github/v/release/Jozwiaczek/iphone-alarms-sync?label=stable" alt="Stable version"></a>
+  <a href="docs/reference.md#beta-versions"><img src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fgithub.com%2FJozwiaczek%2Fiphone-alarms-sync%2Freleases.atom&query=concat%28%28%2F%2F%2A%5Blocal-name%28%29%3D%27entry%27%5D%2F%2A%5Blocal-name%28%29%3D%27title%27%5D%5Bcontains%28.%2C%27beta%27%29%5D%29%5B1%5D%2C%20substring%28%27none%27%2C%201%2C%204%20%2A%20not%28%28%2F%2F%2A%5Blocal-name%28%29%3D%27entry%27%5D%2F%2A%5Blocal-name%28%29%3D%27title%27%5D%5Bcontains%28.%2C%27beta%27%29%5D%29%5B1%5D%29%29%29&label=beta&color=orange" alt="Beta version"></a>
+  <a href="https://github.com/Jozwiaczek/iphone-alarms-sync/releases"><img src="https://img.shields.io/github/downloads/Jozwiaczek/iphone-alarms-sync/total?label=downloads" alt="Downloads"></a>
 </p>
+
+<p align="center">New versions come out as a <a href="docs/reference.md#beta-versions">beta</a> first.</p>
 
 <p align="center">
   <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Jozwiaczek&repository=iphone-alarms-sync&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open in the Marketplace"></a>
@@ -63,7 +67,7 @@ Setup and options: [Dashboard card](docs/dashboard-card.md).
 
 - Sync is one-way: Home Assistant can't change alarms on the phone.
 - Sync can't see the Sleep | Wake Up alarm: iOS hides it from Shortcuts. It is not in Next Alarm or on the card. Use the [Device Event shortcut](docs/shortcuts.md#shortcut-2-device-event) for its events.
-- iOS lets no app read alarms in the background. Home Assistant learns about changes only when a shortcut runs, so an alarm changed with Siri or on an Apple Watch updates after you next close the Clock app.
+- iOS lets no app read alarms in the background. Home Assistant learns about changes only when a shortcut runs, so an alarm changed with Siri or on an Apple Watch updates after you next close the Clock app. Use Siri? [Add another trigger](docs/shortcuts.md#more-ways-to-sync).
 - iOS turns a one-time alarm off after it rings; Home Assistant shows it until the next sync.
 - Next Alarm and Next Occurrence are calculated in Home Assistant's time zone.
 
