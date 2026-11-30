@@ -21,6 +21,7 @@ from .const import (
     CONF_PHONE_NAME,
     CONF_SYNC_DISABLED_ALARMS,
     DOCS_ESTIMATED_URL,
+    DOCS_MORE_SYNC_URL,
     DOCS_TROUBLESHOOTING_URL,
     DOMAIN,
     EVENT_BEDTIME_STARTS,
@@ -93,6 +94,7 @@ def _shortcut_placeholders() -> dict[str, str]:
         "device_event_shortcut_url": SHORTCUT_DEVICE_EVENT_URL,
         "troubleshooting_url": DOCS_TROUBLESHOOTING_URL,
         "estimated_url": DOCS_ESTIMATED_URL,
+        "more_sync_url": DOCS_MORE_SYNC_URL,
     }
 
 
