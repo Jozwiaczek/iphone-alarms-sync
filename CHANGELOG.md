@@ -1,5 +1,25 @@
 # Changelog
 
+## [v1.7.2](https://github.com/Jozwiaczek/iphone-alarms-sync/compare/v1.7.1...v1.7.2) (2026-12-01)
+
+### 🐛 Fixes and improvements
+
+- 💄 Show icons for alarm triggers and events ([#68](https://github.com/Jozwiaczek/iphone-alarms-sync/pull/68))
+- 🌐 Add German ([#75](https://github.com/Jozwiaczek/iphone-alarms-sync/pull/75))
+
+<details>
+<summary>🧰 Under the hood (7)</summary>
+
+- 📝 Explain how to fix "Unknown action" after an app update ([#69](https://github.com/Jozwiaczek/iphone-alarms-sync/pull/69))
+- 📝 Point to the Home Assistant app's Focus sensor for Sleep Focus ([#70](https://github.com/Jozwiaczek/iphone-alarms-sync/pull/70))
+- 📝 Shorter README that shows what each shortcut gives ([#71](https://github.com/Jozwiaczek/iphone-alarms-sync/pull/71))
+- 📝 Add an Add integration button to the README ([#72](https://github.com/Jozwiaczek/iphone-alarms-sync/pull/72))
+- 📝 Explain an empty action list in Shortcuts ([#74](https://github.com/Jozwiaczek/iphone-alarms-sync/pull/74))
+- 👷 Bump the python group with 2 updates ([#73](https://github.com/Jozwiaczek/iphone-alarms-sync/pull/73))
+- 👷 Bump cross-spawn to 7.1.2 to fix a security alert ([#77](https://github.com/Jozwiaczek/iphone-alarms-sync/pull/77))
+
+</details>
+
 ## [v1.7.1](https://github.com/Jozwiaczek/iphone-alarms-sync/compare/v1.7.0...v1.7.1) (2026-11-30)
 
 ### 🐛 Fixes and improvements
