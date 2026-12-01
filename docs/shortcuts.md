@@ -1,10 +1,10 @@
 # iOS Shortcuts Setup
 
-This guide covers setup for all three shortcuts used by iPhone Alarms Sync integration.
+This guide covers setup for all three shortcuts used by iPhone Alarms Sync integration. Which one gives what: [README](../README.md#which-shortcut-does-what).
 
 ## Shortcut 1: Sync
 
-**Required** - Synchronizes alarm data from iPhone to Home Assistant.
+**Required.** Sends your alarms each time you close the Clock app. One shortcut.
 
 ### Import
 
@@ -61,7 +61,7 @@ Each alarm has an **Estimated goes off** switch. It is on by default, unless the
 
 ## Shortcut 2: Device Event
 
-**Optional** - Reports events from device-level alarms (Wake-Up, any alarm, or sleep events).
+**Optional.** Reports the moment any alarm or the Sleep | Wake Up alarm goes off, is snoozed or is stopped. Also Wind Down, Bedtime and Waking up. One copy per event: up to 9.
 
 Use it if you rely on the Sleep | Wake Up alarm. Sync can't see that alarm.
 
@@ -105,7 +105,7 @@ When importing, you'll be asked:
 
 ## Shortcut 3: Alarm Event
 
-**Optional** - Reports events from specific alarms (requires alarm_id).
+**Optional.** Reports the moment one alarm goes off, is snoozed or is stopped. One copy per alarm and event: 3 per alarm.
 
 ### Import
 
@@ -139,15 +139,6 @@ When importing, you'll be asked:
 6. Tap **Done**
 
 **Note:** The shortcut reports the alarm whose ID you entered, not the one that rang. Pick the same alarm in the automation. One copy sends one event of one alarm.
-
-## Event Type Mapping
-
-| Shortcut | Event Type | Service | Use Case |
-|---------|-----------|---------|----------|
-| Device Event | 1-3 | `report_device_event` | Any alarm events |
-| Device Event | 4-6 | `report_device_event` | Wake-Up alarm events |
-| Device Event | 7-9 | `report_device_event` | Sleep events (Waking Up, Wind Down, Bedtime) |
-| Alarm Event | 1-3 | `report_alarm_event` | Specific alarm events (needs alarm_id) |
 
 ## Privacy
 

@@ -23,4 +23,4 @@ body:
   - type: markdown
     attributes:
       value: |
-        iOS limits what a shortcut can read: Home Assistant only learns about alarms when a shortcut runs (see [Limitations](https://github.com/Jozwiaczek/iphone-alarms-sync#limitations)).
+        iOS limits what a shortcut can read: Home Assistant only learns about alarms when a shortcut runs (see [Limitations](https://github.com/Jozwiaczek/iphone-alarms-sync#good-to-know)).
