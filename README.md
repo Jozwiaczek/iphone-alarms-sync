@@ -72,7 +72,7 @@ Setup and options: [Dashboard card](docs/dashboard-card.md).
 
 Each copy runs from its own iOS automation. You set each one up once. A new alarm needs its own Alarm Event copies.
 
-| What Home Assistant gets | Alarms you set in the Clock app | Sleep \| Wake Up alarm (from your Sleep schedule) |
+| Home Assistant gets | Clock app alarms | Sleep \| Wake Up alarm |
 |---|---|---|
 | The alarm as a device, Next alarm, time to act *before* it rings | ✅ Sync | ❌ iOS hides it from Shortcuts |
 | Goes off | ✅ Sync: estimated from the alarm's time<br>✅ Alarm Event: exact, per alarm<br>✅ Device Event: exact, any alarm | ✅ Device Event: exact |
