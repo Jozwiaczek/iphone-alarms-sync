@@ -82,7 +82,9 @@ On Home Assistant 2026.8–2026.10 the button opens HACS.
 
 ### Step 2: Add your phone
 
-1. Settings → Devices & Services → Add Integration → "iPhone Alarms Sync".
+[![Add integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=iphone_alarms_sync)
+
+1. Click **Add integration** above. Or go to Settings → Devices & Services → Add Integration → "iPhone Alarms Sync".
 2. Pick your Home Assistant app device, or enter a name.
 3. Follow the screen. It shows your **Phone ID**, the Sync shortcut and its automation.
 
