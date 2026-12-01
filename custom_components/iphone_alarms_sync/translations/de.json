@@ -1,0 +1,285 @@
+{
+  "device_automation": {
+    "trigger_type": {
+      "goes_off": "{subtype} klingelt",
+      "snoozed": "{subtype} wird auf Schlummern gestellt",
+      "stopped": "{subtype} wird gestoppt",
+      "wind_down_starts": "Ruhephase beginnt",
+      "bedtime_starts": "Schlafenszeit beginnt",
+      "waking_up": "Aufwachen"
+    },
+    "trigger_subtype": {
+      "alarm": "Wecker",
+      "any": "Beliebiger Wecker",
+      "wakeup": "Aufwachwecker"
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "iPhone Alarms Sync",
+        "description": "Wähle, wie du dein iPhone, iPad oder deinen Mac hinzufügst:\n\n- **Mobile-App-Gerät** - verknüpft es mit dem Gerät deiner Home Assistant App\n- **Eigener Name** - eigenständiges Gerät",
+        "menu_options": {
+          "select_mobile_app": "Aus Mobile-App-Geräten auswählen",
+          "custom_name": "Eigenen Gerätenamen eingeben"
+        }
+      },
+      "select_mobile_app": {
+        "title": "Mobile-App-Gerät auswählen",
+        "description": "Wähle dein Gerät aus der Mobile-App-Integration.",
+        "data": {
+          "mobile_app_device_id": "Mobile-App-Gerät"
+        }
+      },
+      "custom_name": {
+        "title": "Gerätenamen eingeben",
+        "description": "Gib einen Namen für dein iPhone, iPad oder deinen Mac ein (z. B. \"Annas iPhone\").\n\nDaraus entsteht eine **Phone ID**, die du für die Einrichtung des Kurzbefehls brauchst.",
+        "data": {
+          "phone_name": "Gerätename"
+        }
+      },
+      "confirm": {
+        "title": "Kurzbefehl Sync einrichten",
+        "description": "**Phone ID:** `{phone_id}`\n\n## 1. Kurzbefehl Sync importieren\n\nScanne den QR-Code oder öffne den Link **auf dem iPhone, iPad oder Mac, das du hinzufügst**:\n\n![QR-Code]({sync_qr_code})\n\n[Kurzbefehl öffnen]({sync_shortcut_url})\n\nFragen beim Import:\n- **Phone ID**: `{phone_id}`\n- **Home Wi-Fi** (optional): nur ausfüllen, wenn Home Assistant nur zu Hause erreichbar ist\n- **Server** und **Action**: dein Home Assistant Server, dann `iphone_alarms_sync.sync_alarms`\n\nWenn der Schritt **Perform action** **Choose** zeigt oder der Kurzbefehl *No server provided* meldet, wähle erneut den **Server** und dann die **Action** (benötigt die Home Assistant App 2026.9.3+, [Fehlerbehebung]({troubleshooting_url})).\n\n## 2. Automation erstellen\n\n1. App Kurzbefehle → Automation → +\n2. App → Uhr → Wird geschlossen\n3. Kurzbefehl ausführen → \"iPhone Alarms Sync: Sync\"\n4. \"Sofort ausführen\" aktivieren → Fertig\n\nDie Wecker werden dann jedes Mal synchronisiert, wenn du die Uhr-App schließt. Stellst du Wecker mit Siri? [Füge einen weiteren Auslöser hinzu]({more_sync_url}).\n\nDer Wecker Schlafen | Aufwachen wird nicht synchronisiert: iOS verbirgt ihn vor Kurzbefehlen. Nutze dafür den Kurzbefehl Device Event.\n\n## 3. Ereignis-Kurzbefehle (optional)\n\nJeder Wecker löst zu seiner Zeit bereits ein geschätztes *klingelt* aus. Für den genauen Moment sowie für Schlummern und Stoppen richte die Ereignis-Kurzbefehle später unter **Konfigurieren → Ereignis-Kurzbefehle einrichten** ein.",
+        "data": {
+          "sync_disabled_alarms": "Deaktivierte Wecker synchronisieren"
+        },
+        "data_description": {
+          "sync_disabled_alarms": "Ausschalten, um deaktivierte Wecker aus Home Assistant herauszuhalten."
+        }
+      }
+    },
+    "error": {
+      "required": "Gib einen Namen mit mindestens einem Buchstaben oder einer Ziffer ein."
+    },
+    "abort": {
+      "no_mobile_app_devices": "Keine Mobile-App-Geräte gefunden. Nutze die Option mit eigenem Namen.",
+      "already_configured": "Ein Telefon mit der Phone ID `{phone_id}` ist bereits eingerichtet. Wähle einen anderen Namen oder ändere dieses Telefon in seinen Optionen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "iPhone Alarms Sync",
+        "menu_options": {
+          "edit_device": "Gerät bearbeiten",
+          "events": "Ereignisverlauf",
+          "sync_shortcut": "Kurzbefehl Sync einrichten",
+          "event_shortcuts": "Ereignis-Kurzbefehle einrichten"
+        }
+      },
+      "edit_device": {
+        "title": "Gerät bearbeiten",
+        "description": "Aktuelle Phone ID: `{phone_id}`\n\n⚠️ Ein neuer Name kann eine neue Phone ID ergeben. Geräte, Entitäten, Verlauf und Automationen ziehen dorthin um, aber die Kurzbefehle auf dem Telefon behalten die alte: Trage die neue Phone ID in jeden von ihnen ein (Sync, Device Event, Alarm Event).",
+        "data": {
+          "phone_name": "Gerätename",
+          "mobile_app_device_id": "Mobile-App-Gerät",
+          "sync_disabled_alarms": "Deaktivierte Wecker synchronisieren"
+        },
+        "data_description": {
+          "mobile_app_device_id": "Verknüpft dieses Telefon mit dem Gerät seiner Home Assistant App. Wähle Keine, um es eigenständig zu lassen.",
+          "sync_disabled_alarms": "Ausschalten, um deaktivierte Wecker und ihre Geräte aus Home Assistant zu entfernen."
+        }
+      },
+      "events": {
+        "title": "Ereignisverlauf",
+        "description": "{event_list}"
+      },
+      "sync_shortcut": {
+        "title": "Kurzbefehl Sync einrichten",
+        "description": "**Phone ID:** `{phone_id}`\n\n## 1. Kurzbefehl Sync importieren\n\nScanne den QR-Code oder öffne den Link **auf dem iPhone, iPad oder Mac, das du hinzufügst**:\n\n![QR-Code]({sync_qr_code})\n\n[Kurzbefehl öffnen]({sync_shortcut_url})\n\nFragen beim Import:\n- **Phone ID**: `{phone_id}`\n- **Home Wi-Fi** (optional): nur ausfüllen, wenn Home Assistant nur zu Hause erreichbar ist\n- **Server** und **Action**: dein Home Assistant Server, dann `iphone_alarms_sync.sync_alarms`\n\nWenn der Schritt **Perform action** **Choose** zeigt oder der Kurzbefehl *No server provided* meldet, wähle erneut den **Server** und dann die **Action** (benötigt die Home Assistant App 2026.9.3+, [Fehlerbehebung]({troubleshooting_url})).\n\n## 2. Automation erstellen\n\n1. App Kurzbefehle → Automation → +\n2. App → Uhr → Wird geschlossen\n3. Kurzbefehl ausführen → \"iPhone Alarms Sync: Sync\"\n4. \"Sofort ausführen\" aktivieren → Fertig\n\nDie Wecker werden dann jedes Mal synchronisiert, wenn du die Uhr-App schließt. Stellst du Wecker mit Siri? [Füge einen weiteren Auslöser hinzu]({more_sync_url})."
+      },
+      "event_shortcuts": {
+        "title": "Ereignis-Kurzbefehle einrichten",
+        "description": "**Phone ID:** `{phone_id}`\n\nOhne diese Kurzbefehle löst jeder Wecker zu seiner Zeit ein geschätztes *klingelt* aus ([Grenzen]({estimated_url})). Die Kurzbefehle melden den genauen Moment sowie Schlummern und Stoppen.\n\n## Wecker-IDs\n\n{alarms_list}\n\nDer Kurzbefehl Alarm Event fragt nach einer dieser IDs.\n\n## Kurzbefehl Device Event\n\nMeldet Ereignisse **beliebiger Wecker**, des **Aufwachweckers** und des **Schlafs** (Schlafenszeit, Ruhephase, Aufwachen).\n\n![QR-Code]({device_event_qr_code})\n\n[Kurzbefehl öffnen]({device_event_shortcut_url})\n\nFragen beim Import:\n- **Phone ID**: `{phone_id}`\n- **Home Wi-Fi** (optional): nur ausfüllen, wenn Home Assistant nur zu Hause erreichbar ist\n- **Event Type Number**:\n  - 1-3: beliebiger Wecker (klingelt, Schlummern, gestoppt)\n  - 4-6: Aufwachwecker (klingelt, Schlummern, gestoppt)\n  - 7: Aufwachen\n  - 8: Ruhephase beginnt\n  - 9: Schlafenszeit beginnt\n- **Server** und **Action**: dein Home Assistant Server, dann `iphone_alarms_sync.report_device_event`\n\n## Kurzbefehl Alarm Event\n\nMeldet Ereignisse **eines Weckers**.\n\n![QR-Code]({alarm_event_qr_code})\n\n[Kurzbefehl öffnen]({alarm_event_shortcut_url})\n\nFragen beim Import:\n- **Phone ID**: `{phone_id}`\n- **Home Wi-Fi** (optional): nur ausfüllen, wenn Home Assistant nur zu Hause erreichbar ist\n- **Alarm ID**: aus der Liste oben\n- **Event Type Number**: 1 (klingelt), 2 (Schlummern) oder 3 (gestoppt)\n- **Server** und **Action**: dein Home Assistant Server, dann `iphone_alarms_sync.report_alarm_event`\n\n## Automation\n\nEine Kopie eines Kurzbefehls sendet ein Ereignis, importiere ihn also einmal pro Ereignis. Für jede Kopie:\n\n1. App Kurzbefehle → Automation → +\n2. Wähle den Auslöser, zum Beispiel \"Wenn ein Wecker klingelt\"\n3. Kurzbefehl ausführen → die importierte Kopie\n4. \"Sofort ausführen\" aktivieren → Fertig\n\nWenn der Schritt **Perform action** **Choose** zeigt oder der Kurzbefehl *No server provided* meldet, wähle erneut den **Server** und dann die **Action** (benötigt die Home Assistant App 2026.9.3+, [Fehlerbehebung]({troubleshooting_url}))."
+      }
+    },
+    "error": {
+      "required": "Gib einen Namen mit mindestens einem Buchstaben oder einer Ziffer ein.",
+      "phone_id_exists": "Ein anderes Telefon nutzt bereits die Phone ID, die dieser Name ergibt. Wähle einen anderen Namen."
+    },
+    "abort": {
+      "integration_not_ready": "iPhone Alarms Sync ist nicht geladen. Lade es neu und versuche es erneut."
+    }
+  },
+  "issues": {
+    "no_data": {
+      "title": "{phone_name} sendet keine Weckerdaten mehr",
+      "description": "{phone_name} hat seit {days} Tagen nichts an iPhone Alarms Sync gesendet.\n\nMeist funktionieren dann die iOS-Kurzbefehle nicht mehr, zum Beispiel weil ein Update der Home Assistant App das Feld **Action** im Schritt **Perform action** zurückgesetzt hat.\n\n1. Öffne die App Kurzbefehle und führe den Kurzbefehl Sync von Hand aus.\n2. Zeigt er einen Fehler, *No server provided* oder **Choose** im Schritt Perform action, wähle den **Server** und dann `iphone_alarms_sync.sync_alarms` als **Action** (oder importiere die Kurzbefehle erneut aus den Optionen der Integration).\n3. Prüfe dasselbe in den Ereignis-Kurzbefehlen.\n\nDiese Meldung verschwindet von selbst, sobald das Telefon wieder Daten sendet. Öffnest du die Uhr-App selten, [füge einen weiteren Auslöser hinzu]({more_sync_url})."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_alarm_datetime": {
+        "name": "Nächster Wecker"
+      },
+      "next_alarm_label": {
+        "name": "Bezeichnung des nächsten Weckers"
+      },
+      "last_alarm_datetime": {
+        "name": "Letzter Wecker"
+      },
+      "last_sync": {
+        "name": "Letzte Synchronisierung"
+      },
+      "enabled_alarms": {
+        "name": "Aktive Wecker"
+      },
+      "total_alarms": {
+        "name": "Wecker gesamt"
+      },
+      "disabled_alarms": {
+        "name": "Deaktivierte Wecker"
+      },
+      "wakeup_last_event_goes_off_at": {
+        "name": "Aufwachwecker zuletzt geklingelt"
+      },
+      "wakeup_last_event_snoozed_at": {
+        "name": "Aufwachwecker zuletzt Schlummern"
+      },
+      "wakeup_last_event_stopped_at": {
+        "name": "Aufwachwecker zuletzt gestoppt"
+      },
+      "any_last_event_goes_off_at": {
+        "name": "Beliebiger Wecker zuletzt geklingelt"
+      },
+      "any_last_event_snoozed_at": {
+        "name": "Beliebiger Wecker zuletzt Schlummern"
+      },
+      "any_last_event_stopped_at": {
+        "name": "Beliebiger Wecker zuletzt gestoppt"
+      },
+      "bedtime_last_event_at": {
+        "name": "Schlafenszeit zuletzt begonnen"
+      },
+      "waking_up_last_event_at": {
+        "name": "Zuletzt aufgewacht"
+      },
+      "wind_down_last_event_at": {
+        "name": "Ruhephase zuletzt begonnen"
+      },
+      "alarm_id": {
+        "name": "Alarm ID"
+      },
+      "next_occurrence_datetime": {
+        "name": "Nächstes Klingeln"
+      },
+      "last_occurrence_datetime": {
+        "name": "Letztes Klingeln"
+      },
+      "last_event_goes_off_at": {
+        "name": "Zuletzt geklingelt"
+      },
+      "last_event_snoozed_at": {
+        "name": "Zuletzt Schlummern"
+      },
+      "last_event_stopped_at": {
+        "name": "Zuletzt gestoppt"
+      }
+    },
+    "binary_sensor": {
+      "enabled": {
+        "name": "Aktiv"
+      },
+      "repeats": {
+        "name": "Wiederholt"
+      },
+      "allows_snooze": {
+        "name": "Schlummern erlaubt"
+      },
+      "alarm_event_missed": {
+        "name": "Weckerereignis verpasst"
+      },
+      "repeats_monday": {
+        "name": "Wiederholt am Montag"
+      },
+      "repeats_tuesday": {
+        "name": "Wiederholt am Dienstag"
+      },
+      "repeats_wednesday": {
+        "name": "Wiederholt am Mittwoch"
+      },
+      "repeats_thursday": {
+        "name": "Wiederholt am Donnerstag"
+      },
+      "repeats_friday": {
+        "name": "Wiederholt am Freitag"
+      },
+      "repeats_saturday": {
+        "name": "Wiederholt am Samstag"
+      },
+      "repeats_sunday": {
+        "name": "Wiederholt am Sonntag"
+      }
+    },
+    "switch": {
+      "estimate_goes_off": {
+        "name": "Geschätztes Klingeln"
+      }
+    },
+    "event": {
+      "alarm": {
+        "name": "Wecker",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "goes_off": "Klingelt",
+              "snoozed": "Schlummert",
+              "stopped": "Gestoppt"
+            }
+          }
+        }
+      },
+      "any_alarm": {
+        "name": "Beliebiger Wecker",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "goes_off": "Klingelt",
+              "snoozed": "Schlummert",
+              "stopped": "Gestoppt"
+            }
+          }
+        }
+      },
+      "wakeup_alarm": {
+        "name": "Aufwachwecker",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "goes_off": "Klingelt",
+              "snoozed": "Schlummert",
+              "stopped": "Gestoppt"
+            }
+          }
+        }
+      },
+      "sleep": {
+        "name": "Schlaf",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "wind_down_starts": "Ruhephase beginnt",
+              "bedtime_starts": "Schlafenszeit beginnt",
+              "waking_up": "Aufwachen"
+            }
+          }
+        }
+      }
+    }
+  },
+  "triggers": {
+    "goes_off": {
+      "name": "Wecker klingelt",
+      "description": "Löst aus, wenn einer oder mehrere der gewählten Wecker klingeln. Wähle Weckergeräte, Beliebiger Wecker oder Aufwachwecker."
+    },
+    "snoozed": {
+      "name": "Wecker wird auf Schlummern gestellt",
+      "description": "Löst aus, wenn einer oder mehrere der gewählten Wecker auf Schlummern gestellt werden. Wähle Weckergeräte, Beliebiger Wecker oder Aufwachwecker."
+    },
+    "stopped": {
+      "name": "Wecker wird gestoppt",
+      "description": "Löst aus, wenn einer oder mehrere der gewählten Wecker gestoppt werden. Wähle Weckergeräte, Beliebiger Wecker oder Aufwachwecker."
+    }
+  }
+}

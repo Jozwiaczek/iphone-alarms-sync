@@ -502,6 +502,13 @@ test("Polish: the card and its editor", async (t) => {
   ]);
 });
 
+test("German: the card and its editor", async (t) => {
+  t.assert.snapshot(await openBoth("de"));
+  t.assert.snapshot(editor("de"));
+  const gone = (n) => text($(inLanguage("de", { devices: Array.from({ length: n }, (_, i) => `gone${i}`) }), ".warning"));
+  assert.deepEqual([1, 2].map(gone), ["1 gewähltes Gerät existiert nicht mehr.", "2 gewählte Geräte existieren nicht mehr."]);
+});
+
 test("a language the card doesn't know falls back to English", async (t) => {
   const shown = await openBoth("tlh");
   assert.deepEqual(shown, await openBoth("en"));
