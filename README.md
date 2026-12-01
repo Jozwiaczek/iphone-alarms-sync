@@ -74,10 +74,10 @@ Each copy runs from its own iOS automation. You set each one up once. A new alar
 
 | Home Assistant gets | Clock app alarms | Sleep \| Wake Up alarm |
 |---|---|---|
-| The alarm as a device, Next alarm, time to act *before* it rings | ✅ Sync | ❌ iOS hides it from Shortcuts |
-| Goes off | ✅ Sync: estimated from the alarm's time<br>✅ Alarm Event: exact, per alarm<br>✅ Device Event: exact, any alarm | ✅ Device Event: exact |
-| Snoozed, stopped | ✅ Alarm Event: per alarm<br>✅ Device Event: any alarm | ✅ Device Event |
-| Wind Down, Bedtime, Waking up | – | ✅ Device Event |
+| The alarm as a device, Next alarm, time to act *before* it rings | Sync | No: iOS hides it from Shortcuts |
+| Goes off | Sync (estimated from the alarm's time)<br>Alarm Event (one alarm)<br>Device Event (any alarm) | Device Event |
+| Snoozed, stopped | Alarm Event (one alarm)<br>Device Event (any alarm) | Device Event |
+| Wind Down, Bedtime, Waking up | No | Device Event |
 
 <p align="center">
   <img src="assets/events.png" width="720" alt="One event is one iOS automation: when 07:00 Wake is snoozed, it runs an Alarm Event copy, and Home Assistant gets 07:00 Wake is snoozed. Each alarm can have Goes off, Snoozed and Stopped. Any alarm and the Wake-Up alarm have the same three, once per phone. The Sleep schedule adds Wind Down starts, Bedtime starts and Waking up">
