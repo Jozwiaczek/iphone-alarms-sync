@@ -20,39 +20,18 @@
 
 Wake up to a warm bedroom. Lights on when the alarm rings.
 
-iOS shares alarms with no app. Only with Shortcuts. One shortcut sends them to Home Assistant. It runs each time you close the Clock app.
-
-Works on iPhone, iPad and Mac.
+Works on iPhone, iPad and Mac. One shortcut sends your alarms to Home Assistant when you close the Clock app.
 
 ## ✨ What you get
 
-**With one shortcut**
+- Every alarm as a device: time, label, repeat days, on or off.
+- A Next alarm sensor, to act before you wake up.
+- An **Alarm goes off** trigger for one alarm or many.
+- Every phone at home, each with its own alarms.
+- A dashboard card that looks like the Clock app ([setup](docs/dashboard-card.md)).
+- Setup and entities [in your language](custom_components/iphone_alarms_sync/translations/).
 
-- **Native and exact.** Built on Apple's own Shortcuts automations. No polling. No workarounds.
-- **Every alarm is a device.** Time, label, repeat days.
-- **Its settings too.** On or off. Snooze allowed or not.
-- **Next and last.** Next alarm, next ring, last ring. Act before you wake up.
-- **Alarm goes off trigger.** Fires at the alarm's time ([estimated](docs/shortcuts.md#estimated-goes-off)). Pick one alarm or many.
-- **Every phone at home.** Add each one. Each gets its own alarms.
-- **Any iPhone language.** Repeat days are read in every one.
-- **Home Assistant in your language.** Setup, entities and the card are [translated](custom_components/iphone_alarms_sync/translations/). Missing yours? [Add it](CONTRIBUTING.md#adding-a-language).
-
-**Private.** The shortcut templates hold no personal data. [Read their source](shortcuts/).
-
-**With the event shortcuts** (optional)
-
-- **Exact moments.** Goes off, snoozed and stopped. Also Wind Down, Bedtime and Waking up. See [which shortcut does what](#which-shortcut-does-what).
-- **Sleep Focus on or off?** Use the Focus sensor of the [Home Assistant app](https://companion.home-assistant.io/docs/core/sensors/).
-- **Event history.** When each alarm last went off, was snoozed or stopped.
-- **Missed-event alert.** A sensor turns on when an alarm rang but its *Goes off* event never came.
-
-Add the event shortcuts any time: [Shortcuts Setup Guide](docs/shortcuts.md).
-
-**On your dashboard**
-
-- **A ready card.** Your alarms, the way the Clock app shows them. Nothing extra to install.
-- **What your alarms run.** Tap an alarm to see when it last rang. Tap **Automations** to see every automation and script that uses the phone or its alarms.
-- **Options from templates.** Any card option can be a Jinja2 template, set right in the card editor. For example, each person sees only their own phone.
+The shortcut templates hold no personal data. [Read their source](shortcuts/).
 
 <p align="center">
   <picture>
@@ -61,18 +40,18 @@ Add the event shortcuts any time: [Shortcuts Setup Guide](docs/shortcuts.md).
   </picture>
 </p>
 
-Setup and options: [Dashboard card](docs/dashboard-card.md).
-
 ### Which shortcut does what
 
-Sync is required. The event shortcuts are optional. Each event gets its own shortcut copy and iOS automation: 3 per alarm with Alarm Event, up to 9 with Device Event.
+Sync is required. The event shortcuts are optional.
 
 | Home Assistant gets | Clock app alarms | Sleep \| Wake Up alarm |
 |---|---|---|
-| Devices, Next alarm, acting *before* it rings | Sync | No: iOS hides it from Shortcuts |
-| Goes off | Sync (estimated from the alarm's time)<br>Alarm Event (one alarm)<br>Device Event (any alarm) | Device Event |
-| Snoozed, stopped | Alarm Event (one alarm)<br>Device Event (any alarm) | Device Event |
+| Devices, Next alarm | Sync | No |
+| Goes off | Sync ([estimated](docs/shortcuts.md#estimated-goes-off))<br>Alarm Event<br>Device Event | Device Event |
+| Snoozed, stopped | Alarm Event<br>Device Event | Device Event |
 | Wind Down, Bedtime, Waking up | No | Device Event |
+
+Alarm Event covers one alarm. Device Event covers any alarm, the Sleep alarm and the Sleep schedule. Each event needs its own shortcut copy and automation. That is 3 per alarm, or up to 9 for Device Event.
 
 <p align="center">
   <img src="assets/events.png" width="720" alt="One event is one iOS automation. Each alarm has Goes off, Snoozed and Stopped. So do Any alarm and the Wake-Up alarm. The Sleep schedule has Wind Down, Bedtime and Waking up">
@@ -80,32 +59,31 @@ Sync is required. The event shortcuts are optional. Each event gets its own shor
 
 ### Good to know
 
-- Sync is one-way: Home Assistant can't change alarms on the phone.
-- iOS lets no app read alarms in the background. Home Assistant learns about changes only when a shortcut runs, so an alarm changed with Siri or on an Apple Watch updates after you next close the Clock app. Use Siri? [Add another trigger](docs/shortcuts.md#more-ways-to-sync).
-- iOS turns a one-time alarm off after it rings; Home Assistant shows it until the next sync.
-- Next Alarm and Next Occurrence are calculated in Home Assistant's time zone.
+- Sync is one-way. Home Assistant can't change your alarms.
+- iOS hides the Sleep | Wake Up alarm from Shortcuts. Only its events come in.
+- Changes arrive only when a shortcut runs. Set alarms with Siri or a Watch? [Add a trigger](docs/shortcuts.md#more-ways-to-sync).
+- iOS turns a one-time alarm off after it rings. Home Assistant shows it until the next sync.
+- Next alarm uses Home Assistant's time zone.
 
 ## 🚀 Installation
 
-**Requirements:** Home Assistant 2026.8 or newer, an iPhone or iPad with iOS 17+ or a Mac with Shortcuts automations, and the Home Assistant app 2026.9.3 or newer.
+You need Home Assistant 2026.8+ and the Home Assistant app 2026.9.3+. Use an iPhone or iPad with iOS 17+, or a Mac with Shortcuts automations.
 
 ### Step 1: Install from the Marketplace
 
-1. Click **Open in the Marketplace** above, or go to Settings → Marketplace and search for "iPhone Alarms Sync"
-2. Download "iPhone Alarms Sync"
-3. Restart Home Assistant
+1. Click **Open in the Marketplace** above. Or search for "iPhone Alarms Sync" in Settings → Marketplace.
+2. Download "iPhone Alarms Sync".
+3. Restart Home Assistant.
 
-On Home Assistant 2026.8–2026.10 the button opens HACS instead.
+On Home Assistant 2026.8–2026.10 the button opens HACS.
 
 ### Step 2: Add your phone
 
-1. Settings → Devices & Services → Add Integration → "iPhone Alarms Sync"
-2. Pick your Home Assistant app device or enter a name
-3. Follow the screen: it shows your **Phone ID**, the QR code of the Sync shortcut and the iOS automation to create
+1. Settings → Devices & Services → Add Integration → "iPhone Alarms Sync".
+2. Pick your Home Assistant app device, or enter a name.
+3. Follow the screen. It shows your **Phone ID**, the Sync shortcut and its automation.
 
-Alarms then sync every time you close the Clock app.
-
-For the event shortcuts, open **Configure → Event Shortcuts Setup**. The [Shortcuts Setup Guide](docs/shortcuts.md) has every link and step.
+Event shortcuts: **Configure → Event Shortcuts Setup**. Every step is in the [Shortcuts Setup Guide](docs/shortcuts.md).
 
 ## 🎯 Examples
 
@@ -125,7 +103,7 @@ actions:
       temperature: 21
 ```
 
-Turn on the light when an alarm goes off. In the automation editor, pick the trigger **Alarm goes off** and your alarms. In YAML:
+Turn on the light when an alarm goes off. In the editor, pick the **Alarm goes off** trigger. In YAML:
 
 ```yaml
 triggers:
@@ -138,13 +116,13 @@ actions:
       entity_id: light.bedroom
 ```
 
-Both work with the Sync shortcut alone. An event shortcut makes *goes off* exact.
+Both work with Sync alone. An event shortcut makes *goes off* exact.
 
 ## 🔧 Troubleshooting
 
-Most problems come from the shortcut: see the [Troubleshooting guide](docs/shortcuts.md#troubleshooting).
+Most problems come from the shortcut. See the [Troubleshooting guide](docs/shortcuts.md#troubleshooting).
 
-Reporting a bug? Attach the diagnostics: Settings → Devices & services → iPhone Alarms Sync → ⋮ → Download diagnostics.
+Reporting a bug? Attach the diagnostics from Settings → Devices & services → iPhone Alarms Sync → ⋮.
 
 Still stuck? Ask in [Q&A](https://github.com/Jozwiaczek/iphone-alarms-sync/discussions/categories/q-a).
 
@@ -157,12 +135,12 @@ Still stuck? Ask in [Q&A](https://github.com/Jozwiaczek/iphone-alarms-sync/discu
 
 ## 🤝 Contributing
 
-Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) shows where to ask a question, report a bug or suggest an idea, and how to send a pull request.
+Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Missing your language? A translation is a good first pull request: [Adding a language](CONTRIBUTING.md#adding-a-language).
+Missing your language? [Add it](CONTRIBUTING.md#adding-a-language).
 
 ## ☕ Support
 
-If you find this integration useful, consider supporting its development:
+Find it useful? You can support it:
 
 [![GitHub Sponsors](https://img.shields.io/badge/sponsor-30363D?style=for-the-badge&logo=GitHub-Sponsors&logoColor=#EA4AAA)](https://github.com/sponsors/Jozwiaczek) [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/jozwiaczek)
