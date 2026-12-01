@@ -173,6 +173,10 @@ Home Assistant app 2026.9 replaced the old *Call service* shortcut action with *
 
 You can instead import the new templates from the links above. They are named *iPhone Alarms Sync: …* and already have the action set. Point your automations to the new shortcuts, then delete the old ones.
 
+### Perform action finds no `iphone_alarms_sync` action
+
+Add your phone in Home Assistant first: the actions appear only then. Still an empty list? Force-close the Home Assistant app and open it again.
+
 ### Perform action shows "Unknown action"
 
 A Home Assistant app update can break a working **Perform action** step. Delete the step and add **Perform action** again. Pick the server and the action, then set the data as before. Run the shortcut once by hand and allow access when asked. Still failing? Restart the iPhone, or import the shortcut again from the links above.
