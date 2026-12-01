@@ -51,7 +51,10 @@ Sync is required. The event shortcuts are optional.
 | Snoozed, stopped | Alarm Event<br>Device Event | Device Event |
 | Wind Down, Bedtime, Waking up | No | Device Event |
 
-Alarm Event covers one alarm. Device Event covers any alarm, the Sleep alarm and the Sleep schedule. Each event needs its own shortcut copy and automation. That is 3 per alarm, or up to 9 for Device Event.
+Each event is one shortcut copy with its own automation:
+
+- Alarm Event: one alarm, 3 copies per alarm.
+- Device Event: any alarm and Sleep, up to 9 copies.
 
 <p align="center">
   <img src="assets/events.png" width="720" alt="One event is one iOS automation. Each alarm has Goes off, Snoozed and Stopped. So do Any alarm and the Wake-Up alarm. The Sleep schedule has Wind Down, Bedtime and Waking up">
