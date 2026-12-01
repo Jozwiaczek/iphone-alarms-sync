@@ -64,10 +64,29 @@ Add the event shortcuts any time: [Shortcuts Setup Guide](docs/shortcuts.md).
 
 Setup and options: [Dashboard card](docs/dashboard-card.md).
 
+### Which shortcut does what
+
+- **Sync** (required). Sends your alarms each time you close the Clock app. One shortcut.
+- **Alarm Event** (optional). Reports the moment one alarm goes off, is snoozed or is stopped. One copy per alarm and event: 3 per alarm.
+- **Device Event** (optional). The same moments for any alarm or the Sleep | Wake Up alarm. Also Wind Down, Bedtime and Waking up. One copy per event: up to 9.
+
+Each copy runs from its own iOS automation. You set each one up once. A new alarm needs its own Alarm Event copies.
+
+| What Home Assistant gets | Alarms you set in the Clock app | Sleep \| Wake Up alarm (from your Sleep schedule) |
+|---|---|---|
+| The alarm as a device, Next alarm, time to act *before* it rings | ✅ Sync | ❌ iOS hides it from Shortcuts |
+| Goes off | ✅ Sync: estimated from the alarm's time<br>✅ Alarm Event: exact, per alarm<br>✅ Device Event: exact, any alarm | ✅ Device Event: exact |
+| Snoozed, stopped | ✅ Alarm Event: per alarm<br>✅ Device Event: any alarm | ✅ Device Event |
+| Wind Down, Bedtime, Waking up | – | ✅ Device Event |
+
+<p align="center">
+  <img src="assets/events.png" width="720" alt="One event is one iOS automation: when 07:00 Wake is snoozed, it runs an Alarm Event copy, and Home Assistant gets 07:00 Wake is snoozed. Each alarm can have Goes off, Snoozed and Stopped. Any alarm and the Wake-Up alarm have the same three, once per phone. The Sleep schedule adds Wind Down starts, Bedtime starts and Waking up">
+</p>
+
 ### Good to know
 
 - Sync is one-way: Home Assistant can't change alarms on the phone.
-- Sync can't see the Sleep | Wake Up alarm: iOS hides it from Shortcuts. It is not in Next Alarm or on the card. Use the [Device Event shortcut](docs/shortcuts.md#shortcut-2-device-event) for its events.
+- Sync can't see the Sleep | Wake Up alarm: iOS hides it from Shortcuts. Only its events come in: [which shortcut does what](#which-shortcut-does-what).
 - iOS lets no app read alarms in the background. Home Assistant learns about changes only when a shortcut runs, so an alarm changed with Siri or on an Apple Watch updates after you next close the Clock app. Use Siri? [Add another trigger](docs/shortcuts.md#more-ways-to-sync).
 - iOS turns a one-time alarm off after it rings; Home Assistant shows it until the next sync.
 - Next Alarm and Next Occurrence are calculated in Home Assistant's time zone.
