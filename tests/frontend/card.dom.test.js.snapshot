@@ -1,3 +1,85 @@
+exports[`German: the card and its editor 1`] = `
+[
+  "Automationen",
+  "06:00",
+  "Gym · Am Wochenende",
+  "Aus",
+  "07:35",
+  "1️⃣ Pierwszy · Täglich Geklingelt Heute 07:35",
+  "Ein",
+  "Schlummern",
+  "Erlaubt",
+  "Nächstes Klingeln",
+  "Morgen 07:35",
+  "Geklingelt",
+  "07:35",
+  "Geschlummert",
+  "07:44",
+  "Gestoppt",
+  "07:52",
+  "Alle Entitäten zeigen",
+  "07:40",
+  "⚠️ Drugi · Wochentags Geklingelt Heute 07:40 · geschätzt",
+  "Ein",
+  "16:43",
+  "Test 2 · Di und Mi",
+  "Ein",
+  "---",
+  "Automationen",
+  "06:00 · Gym1",
+  "Good morningSkript",
+  "07:35 · 1️⃣ Pierwszy3",
+  "Bedroom lights on",
+  "Coffee machine",
+  "Open the blindsAus",
+  "07:40 · ⚠️ Drugi20",
+  "Bedroom lights on",
+  "Alle zeigen (24)",
+  "Alle Entitäten zeigen",
+  "06:00",
+  "Gym · Am Wochenende",
+  "Aus",
+  "07:35",
+  "1️⃣ Pierwszy · Täglich Geklingelt Heute 07:35",
+  "Ein",
+  "07:40",
+  "⚠️ Drugi · Wochentags Geklingelt Heute 07:40 · geschätzt",
+  "Ein",
+  "16:43",
+  "Test 2 · Di und Mi",
+  "Ein"
+]
+`;
+
+exports[`German: the card and its editor 2`] = `
+[
+  [
+    "Titel",
+    "Leer lassen für eine kompaktere Karte."
+  ],
+  [
+    "Telefone oder Wecker",
+    "Wähle Telefone (alle ihre Wecker) oder einzelne Wecker. Leer lassen, um alle Wecker zu zeigen."
+  ],
+  [
+    "Ausgeschaltete Wecker zeigen",
+    "Ausgegraut, mit durchgestrichener Uhr."
+  ],
+  [
+    "Letzte Ereignisse eines Weckers zeigen",
+    "Tippe auf einen Wecker, um zu sehen, wann er zuletzt geklingelt hat, auf Schlummern gestellt oder gestoppt wurde."
+  ],
+  [
+    "Automationen zeigen",
+    "Eine Zeile über den Weckern mit Automationen und Skripten des Telefons und seiner Wecker."
+  ],
+  [
+    "Vorlage verwenden für",
+    "Eine angehakte Option bekommt ein Feld für eine Jinja2-Vorlage. Die Variable „user“ ist der Name der Person, die die Karte ansieht."
+  ]
+]
+`;
+
 exports[`Polish: the card and its editor 1`] = `
 [
   "Automatyzacje",
