@@ -418,9 +418,14 @@ async def test_rejected_call_still_clears_missed_sensor(
     assert hass.states.get(sensor).state == "off"
 
 
-async def test_empty_sync_removes_nothing(hass: HomeAssistant, entry) -> None:
+async def test_empty_sync_removes_every_alarm(hass: HomeAssistant, entry) -> None:
+    """A phone without alarms sends an empty list (checked with the real shortcut)."""
     await _sync(hass, [])
-    assert ALARM_ID in entry.runtime_data.coordinator.phone.alarms
+    assert not entry.runtime_data.coordinator.phone.alarms
+    assert not dr.async_get(hass).async_get_device_by_identifier(
+        (DOMAIN, PHONE_ID, ALARM_ID), entry.entry_id
+    )
+    assert hass.states.get("sensor.john_iphone_total_alarms").state == "0"
     assert hass.states.get("sensor.john_iphone_last_sync").state != "unknown"
 
 
