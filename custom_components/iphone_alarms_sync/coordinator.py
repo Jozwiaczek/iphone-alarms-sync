@@ -199,7 +199,6 @@ class IPhoneAlarmsSyncCoordinator(DataUpdateCoordinator[PhoneData]):
     def sync_alarms(self, alarms: list[dict[str, Any]]) -> None:
         """Store the alarms the phone sent."""
         phone = self.phone
-        received_any = bool(alarms)
         if not phone.sync_disabled_alarms:
             alarms = [a for a in alarms if a.get(CONF_ENABLED, False)]
 
@@ -217,12 +216,11 @@ class IPhoneAlarmsSyncCoordinator(DataUpdateCoordinator[PhoneData]):
             )
 
         # The shortcut sends every alarm, so a missing one was deleted on the device
-        # (or disabled, when disabled alarms are not synced). An empty payload is more
-        # likely a failed shortcut than a phone without alarms, so it removes nothing.
-        if received_any:
-            synced_ids = {a[CONF_ALARM_ID] for a in alarms}
-            for alarm_id in [a for a in phone.alarms if a not in synced_ids]:
-                del phone.alarms[alarm_id]
+        # (or disabled, when disabled alarms are not synced). A phone without alarms
+        # sends an empty list; a failing Find Alarms stops the shortcut before sending.
+        synced_ids = {a[CONF_ALARM_ID] for a in alarms}
+        for alarm_id in [a for a in phone.alarms if a not in synced_ids]:
+            del phone.alarms[alarm_id]
 
         # Record every sync, not only changes, so "Last Sync" shows the shortcut works.
         phone.synced_at = dt_util.utcnow().isoformat()
