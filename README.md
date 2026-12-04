@@ -64,6 +64,7 @@ Each event is one shortcut copy with its own automation:
 
 - Sync is one-way. Home Assistant can't change your alarms.
 - iOS hides the Sleep | Wake Up alarm from Shortcuts. Only its events come in.
+- Sleep Focus on or off? Use the Focus sensor of the [Home Assistant app](https://companion.home-assistant.io/docs/core/sensors/).
 - Changes arrive only when a shortcut runs. Set alarms with Siri or a Watch? [Add a trigger](docs/shortcuts.md#more-ways-to-sync).
 - iOS turns a one-time alarm off after it rings. Home Assistant shows it until the next sync.
 - Next alarm uses Home Assistant's time zone.
