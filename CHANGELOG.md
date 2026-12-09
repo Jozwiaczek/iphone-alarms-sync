@@ -1,5 +1,18 @@
 # Changelog
 
+## [v1.7.3](https://github.com/Jozwiaczek/iphone-alarms-sync/compare/v1.7.2...v1.7.3) (2026-12-09)
+
+### 🐛 Fixes and improvements
+
+- 🐛 Remove alarms in Home Assistant when none are left on the phone ([#81](https://github.com/Jozwiaczek/iphone-alarms-sync/pull/81))
+
+<details>
+<summary>🧰 Under the hood (1)</summary>
+
+- 📝 Point to the Focus sensor for Sleep Focus again ([#80](https://github.com/Jozwiaczek/iphone-alarms-sync/pull/80))
+
+</details>
+
 ## [v1.7.2](https://github.com/Jozwiaczek/iphone-alarms-sync/compare/v1.7.1...v1.7.2) (2026-12-01)
 
 ### 🐛 Fixes and improvements
